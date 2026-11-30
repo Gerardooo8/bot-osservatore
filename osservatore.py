@@ -104,7 +104,7 @@ def analizza_dati(ticker):
         return None
 
 def chiedi_a_gemini(nome_asset, dati, tipo_setup):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=){GEMINI_API_KEY}"
     
     prompt = f"""
     Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
