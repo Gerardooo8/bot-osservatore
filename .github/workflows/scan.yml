@@ -1,9 +1,7 @@
 name: Scansione Mercati
 
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * 1-5'
-  workflow_dispatch:
+workflow_dispatch:
 
 permissions:
   contents: write
