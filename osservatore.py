@@ -8,24 +8,18 @@ import numpy as np
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# Legge le chiavi in sicurezza dai GitHub Secrets
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 WATCHLIST = {
-    # Metalli
     "Oro (XAU/USD)": "GC=F",
     "Argento (XAG/USD)": "SI=F",
-    
-    # Indici
     "Nasdaq 100 (US100)": "NQ=F",
     "S&P 500 (US500)": "ES=F",
     "Dow Jones (US30)": "YM=F",
     "DAX (GER40)": "^GDAXI",
     "FTSE 100 (UK100)": "^FTSE",
-    
-    # Forex Major & Cross
     "EUR/USD": "EURUSD=X",
     "GBP/USD": "GBPUSD=X",
     "USD/JPY": "USDJPY=X",
@@ -42,7 +36,7 @@ WATCHLIST = {
 TIMEFRAME = "15m"
 FILE_STORICO = "storico_giorno.json"
 FUSO_ITALIA = ZoneInfo("Europe/Rome")
-COOLDOWN_SECONDI = 7200  # 2 ore (7200 secondi) di pausa sullo stesso asset dopo un segnale
+COOLDOWN_SECONDI = 7200
 
 def carica_storico():
     if os.path.exists(FILE_STORICO):
@@ -98,7 +92,7 @@ def analizza_dati(ticker):
 
         ultima = df.iloc[-1]
         precedente = df.iloc[-2]
-        
+
         if "JPY" in ticker or "=X" not in ticker:
             decimali = 2
         else:
@@ -122,7 +116,7 @@ def analizza_dati(ticker):
 
 def chiedi_a_gemini(nome_asset, dati, tipo_setup):
     modelli = ["gemini-flash-latest", "gemini-2.5-flash-lite"]
-    
+
     prompt = f"""
     Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
     - Prezzo attuale: {dati['prezzo']} (candela precedente: {dati['prezzo_prec']})
@@ -141,10 +135,10 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
        - distanza_tp = round(2.5 * ATR, {dati['decimali']})
        - Per LONG: sl = Prezzo - distanza_sl, tp = Prezzo + distanza_tp
        - Per SHORT: sl = Prezzo + distanza_sl, tp = Prezzo - distanza_tp
-    
+
     Se confermi, rispondi ESCLUSIVAMENTE con questo JSON valido (nessun testo fuori dal JSON):
     {{"azione": "LONG o SHORT", "confidenza": "ALTA o MEDIA", "sl": numero, "tp": numero, "distanza_sl": numero, "distanza_tp": numero, "motivo": "spiegazione sintetica in italiano"}}
-    
+
     Se scarti, rispondi solo: NO_TRADE: motivo breve
     """
 
@@ -200,9 +194,9 @@ def esegui_scansione():
     ora_it = datetime.now(FUSO_ITALIA)
     oggi_str = ora_it.strftime("%Y-%m-%d")
     ora_str = ora_it.strftime("%H:%M")
-    
+
     print(f"--- Scansione delle {ora_str} (Ora Italiana) ---")
-    
+
     storico = carica_storico()
     if storico.get("data") != oggi_str:
         storico = {
@@ -229,11 +223,9 @@ def esegui_scansione():
             print(f"{nome}: In pausa anti-duplicati (segnale già inviato nelle ultime 2 ore).")
             continue
 
-        # 1. Setup Rimbalzo (Pullback)
         pullback_long = dati['prezzo'] > dati['ema200'] and dati['rsi_attuale'] < 50 and dati['rsi_attuale'] > dati['rsi_precedente'] + 1.5
         pullback_short = dati['prezzo'] < dati['ema200'] and dati['rsi_attuale'] > 50 and dati['rsi_attuale'] < dati['rsi_precedente'] - 1.5
 
-        # 2. Setup Momentum (Rottura decisa della EMA50)
         breakout_long = dati['prezzo_prec'] <= dati['ema50_prec'] and dati['prezzo'] > dati['ema50'] and dati['rsi_attuale'] > 52
         breakout_short = dati['prezzo_prec'] >= dati['ema50_prec'] and dati['prezzo'] < dati['ema50'] and dati['rsi_attuale'] < 48
 
@@ -252,16 +244,18 @@ def esegui_scansione():
             segnale = chiedi_a_gemini(nome, dati, tipo_setup)
             if segnale:
                 emoji = "🟢" if segnale['azione'] == "LONG" else "🔴"
-                msg = (
-                    f"{emoji} SEGNALE {segnale['azione']} — {nome}\n"
-                    f"⚡ Confidenza: {segnale.get('confidenza', 'MEDIA')} ({tipo_setup})\n\n"
-                    f"📊 Prezzo rif.: {dati['prezzo']}\n"
-                    f"🛑 Stop Loss: {segnale['sl']} (distanza: {segnale['distanza_sl']})\n"
-                    f"🎯 Take Profit: {segnale['tp']} (distanza: {segnale['distanza_tp']})\n\n"
-                    f"💡 Analisi: {segnale['motivo']}\n"
-                    f"⚠️ Su MetaTrader 4 applica la distanza al prezzo attuale."
-                )
-                invia_telegram(msg)
+                righe_msg = [
+                    f"{emoji} SEGNALE {segnale['azione']} — {nome}",
+                    f"⚡ Confidenza: {segnale.get('confidenza', 'MEDIA')} ({tipo_setup})",
+                    "",
+                    f"📊 Prezzo rif.: {dati['prezzo']}",
+                    f"🛑 Stop Loss: {segnale['sl']} (distanza: {segnale['distanza_sl']})",
+                    f"🎯 Take Profit: {segnale['tp']} (distanza: {segnale['distanza_tp']})",
+                    "",
+                    f"💡 Analisi: {segnale['motivo']}",
+                    "⚠️ Su MetaTrader 4 applica la distanza al prezzo attuale."
+                ]
+                invia_telegram(chr(10).join(righe_msg))
                 storico["segnali"].append(f"{ora_str} — {segnale['azione']} {nome} ({segnale.get('confidenza', 'MEDIA')})")
                 storico["ultimi_invii"][nome] = ora_it.timestamp()
                 print(f"Segnale inviato su Telegram per {nome}!")
@@ -270,26 +264,39 @@ def esegui_scansione():
                 print(f"{nome}: Scartato o non confermato.")
         else:
             print(f"{nome}: Nessun setup (Prezzo: {dati['prezzo']} | RSI: {dati['rsi_attuale']})")
-        
+
         time.sleep(1)
 
-    # 1. MESSAGGIO DI APERTURA (dalle 08:00 in poi)
     if ora_it.hour >= 8 and not storico["buongiorno_inviato"]:
-        testo_prezzi = "\n".join(riepilogo_principali)
-        msg_apertura = (
-            f"☀️ Mercati aperti, sono operativo!\n"
-            f"Monitoraggio attivo su 18 mercati (Metalli, Indici e Forex) su timeframe 15m.\n\n"
-            f"Panoramica principali:\n{testo_prezzi}"
-        )
-        invia_telegram(msg_apertura)
+        righe_apertura = [
+            "☀️ Mercati aperti, sono operativo!",
+            "Monitoraggio attivo su 18 mercati (Metalli, Indici e Forex) su timeframe 15m.",
+            "",
+            "Panoramica principali:"
+        ] + riepilogo_principali
+        invia_telegram(chr(10).join(righe_apertura))
         storico["buongiorno_inviato"] = True
         print("Messaggio di apertura inviato!")
 
-    # 2. MESSAGGIO DI CHIUSURA (dalle 22:00 in poi)
     if ora_it.hour >= 22 and not storico["chiusura_inviata"]:
         totale = len(storico["segnali"])
+        righe_chiusura = [
+            "🌙 Giornata conclusa, mercati in chiusura.",
+            ""
+        ]
         if totale == 0:
-            dettaglio = "Nessun segnale inviato oggi: nessuno dei 18 mercati ha offerto setup direzionali."
+            righe_chiusura.append("Nessun segnale inviato oggi: nessuno dei 18 mercati ha offerto setup direzionali.")
         else:
-            lista = "\n".join([f"• {s}" for s in storico["segnali"]])
-            dettaglio = f"
+            righe_chiusura.append(f"Abbiamo individuato {totale} operazioni:")
+            for s in storico["segnali"]:
+                righe_chiusura.append(f"• {s}")
+        righe_chiusura.append("")
+        righe_chiusura.append("A domani mattina alle 08:00!")
+        invia_telegram(chr(10).join(righe_chiusura))
+        storico["chiusura_inviata"] = True
+        print("Messaggio di chiusura inviato!")
+
+    salva_storico(storico)
+
+if __name__ == "__main__":
+    esegui_scansione()
