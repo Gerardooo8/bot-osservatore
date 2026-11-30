@@ -115,7 +115,7 @@ def analizza_dati(ticker):
         return None
 
 def chiedi_a_gemini(nome_asset, dati, tipo_setup):
-    modelli = ["gemini-flash-latest", "gemini-2.5-flash-lite"]
+    modelli = ["gemini-3.5-flash-lite", "gemini-flash-latest"]
 
     prompt = f"""
     Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
