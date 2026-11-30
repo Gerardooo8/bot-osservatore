@@ -1,7 +1,7 @@
 {
   "data": "2026-11-30",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "17:53 — LONG Oro (XAU/USD) (MEDIA)",
     "17:53 — LONG Nasdaq 100 (US100) (MEDIA)",
@@ -24,13 +24,14 @@
     "21:15 — SHORT NZD/USD (MEDIA)",
     "21:15 — SHORT EUR/JPY (ALTA)",
     "21:15 — SHORT AUD/JPY (MEDIA)",
-    "21:31 — LONG USD/CHF (MEDIA)"
+    "21:31 — LONG USD/CHF (MEDIA)",
+    "22:01 — LONG Argento (XAG/USD) (MEDIA)"
   ],
   "ultimi_invii": {
     "Oro (XAU/USD)": 1796067949.406436,
     "Nasdaq 100 (US100)": 1796057637.166323,
     "S&P 500 (US500)": 1796057637.166323,
-    "Argento (XAG/USD)": 1796058096.132274,
+    "Argento (XAG/USD)": 1796072478.388097,
     "Dow Jones (US30)": 1796069755.306999,
     "AUD/USD": 1796069755.306999,
     "NZD/USD": 1796069755.306999,
