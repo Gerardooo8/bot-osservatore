@@ -5,11 +5,13 @@
   "segnali": [
     "17:53 — LONG Oro (XAU/USD) (MEDIA)",
     "17:53 — LONG Nasdaq 100 (US100) (MEDIA)",
-    "17:53 — SHORT S&P 500 (US500) (MEDIA)"
+    "17:53 — SHORT S&P 500 (US500) (MEDIA)",
+    "18:01 — LONG Argento (XAG/USD) (MEDIA)"
   ],
   "ultimi_invii": {
     "Oro (XAU/USD)": 1796057637.166323,
     "Nasdaq 100 (US100)": 1796057637.166323,
-    "S&P 500 (US500)": 1796057637.166323
+    "S&P 500 (US500)": 1796057637.166323,
+    "Argento (XAG/USD)": 1796058096.132274
   }
 }
