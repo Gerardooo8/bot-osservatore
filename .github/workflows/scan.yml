@@ -3,6 +3,10 @@ name: Scansione Mercati
 on:
   workflow_dispatch:
 
+concurrency:
+  group: scansione-mercati-unica
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
