@@ -1,5 +1,5 @@
 import os
-åimport time
+import time
 import json
 import requests
 import yfinance as yf
