@@ -121,8 +121,7 @@ def analizza_dati(ticker):
         return None
 
 def chiedi_a_gemini(nome_asset, dati, tipo_setup):
-    base_url = "https://" + "generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
-    url = f"{base_url}?key={GEMINI_API_KEY}"
+    modelli = ["gemini-flash-latest", "gemini-2.5-flash-lite"]
     
     prompt = f"""
     Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
@@ -150,22 +149,37 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
     """
 
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    response = requests.post(url, json=payload, timeout=15)
-    
-    if response.status_code == 200:
-        testo = response.json()['candidates'][0]['content']['parts'][0]['text'].strip()
-        if "NO_TRADE" in testo:
-            print(f"   -> Dettaglio Gemini: {testo}")
-            return None
-        testo_pulito = testo.replace("```json", "").replace("```", "").strip()
+
+    for modello in modelli:
+        base_url = "https://" + f"generativelanguage.googleapis.com/v1beta/models/{modello}:generateContent"
+        url = f"{base_url}?key={GEMINI_API_KEY}"
         try:
-            return json.loads(testo_pulito)
-        except json.JSONDecodeError:
-            print(f"   -> Errore formato JSON da Gemini: {testo}")
-            return None
-    else:
-        print(f"   -> Errore API Gemini ({response.status_code}): {response.text}")
-        return None
+            response = requests.post(url, json=payload, timeout=30)
+            if response.status_code == 200:
+                testo = response.json()['candidates'][0]['content']['parts'][0]['text'].strip()
+                if "NO_TRADE" in testo:
+                    print(f"   -> Dettaglio Gemini ({modello}): {testo}")
+                    return None
+                testo_pulito = testo.replace("```json", "").replace("```", "").strip()
+                try:
+                    return json.loads(testo_pulito)
+                except json.JSONDecodeError:
+                    print(f"   -> Errore formato JSON da Gemini ({modello}): {testo}")
+                    return None
+            elif response.status_code in (429, 500, 503):
+                print(f"   -> Modello {modello} sovraccarico ({response.status_code}), provo modello di riserva...")
+                time.sleep(2)
+                continue
+            else:
+                print(f"   -> Errore API Gemini ({response.status_code}) su {modello}: {response.text}")
+                return None
+        except requests.exceptions.RequestException as e:
+            print(f"   -> Timeout o errore di rete su {modello}: {e}. Provo modello di riserva...")
+            time.sleep(2)
+            continue
+
+    print("   -> Tutti i modelli Gemini temporaneamente occupati, passo al prossimo asset.")
+    return None
 
 def invia_telegram(messaggio):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
@@ -173,11 +187,14 @@ def invia_telegram(messaggio):
         "chat_id": TELEGRAM_CHAT_ID,
         "text": messaggio
     }
-    risposta = requests.post(url, json=payload, timeout=10)
-    if risposta.status_code != 200:
-        print(f"ERRORE TELEGRAM ({risposta.status_code}): {risposta.text}")
-    else:
-        print("Conferma Telegram: messaggio consegnato!")
+    try:
+        risposta = requests.post(url, json=payload, timeout=15)
+        if risposta.status_code != 200:
+            print(f"ERRORE TELEGRAM ({risposta.status_code}): {risposta.text}")
+        else:
+            print("Conferma Telegram: messaggio consegnato!")
+    except requests.exceptions.RequestException as e:
+        print(f"ERRORE DI RETE TELEGRAM: {e}")
 
 def esegui_scansione():
     ora_it = datetime.now(FUSO_ITALIA)
@@ -250,7 +267,7 @@ def esegui_scansione():
                 print(f"Segnale inviato su Telegram per {nome}!")
                 time.sleep(2)
             else:
-                print(f"{nome}: Scartato da Gemini.")
+                print(f"{nome}: Scartato o non confermato.")
         else:
             print(f"{nome}: Nessun setup (Prezzo: {dati['prezzo']} | RSI: {dati['rsi_attuale']})")
         
@@ -275,18 +292,4 @@ def esegui_scansione():
             dettaglio = "Nessun segnale inviato oggi: nessuno dei 18 mercati ha offerto setup direzionali."
         else:
             lista = "\n".join([f"• {s}" for s in storico["segnali"]])
-            dettaglio = f"Abbiamo individuato {totale} operazioni:\n{lista}"
-            
-        msg_chiusura = (
-            f"🌙 Giornata conclusa, mercati in chiusura.\n\n"
-            f"{dettaglio}\n\n"
-            f"A domani mattina alle 08:00!"
-        )
-        invia_telegram(msg_chiusura)
-        storico["chiusura_inviata"] = True
-        print("Messaggio di chiusura inviato!")
-
-    salva_storico(storico)
-
-if __name__ == "__main__":
-    esegui_scansione()
+            dettaglio = f"
