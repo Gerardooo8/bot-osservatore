@@ -1,7 +1,7 @@
 name: Scansione Mercati
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,8 +30,7 @@ jobs:
 
       - name: Salva registro giornaliero
         run: |
-          git config --local user.email "bot@github.com"
-          git config --local user.name "Bot Osservatore"
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
           git add storico_giorno.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Aggiorna registro giornaliero"
-          git push
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna storico giornaliero" && git push)
