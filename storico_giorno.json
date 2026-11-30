@@ -2,6 +2,14 @@
   "data": "2026-11-30",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "17:53 — LONG Oro (XAU/USD) (MEDIA)",
+    "17:53 — LONG Nasdaq 100 (US100) (MEDIA)",
+    "17:53 — SHORT S&P 500 (US500) (MEDIA)"
+  ],
+  "ultimi_invii": {
+    "Oro (XAU/USD)": 1796057637.166323,
+    "Nasdaq 100 (US100)": 1796057637.166323,
+    "S&P 500 (US500)": 1796057637.166323
+  }
 }
