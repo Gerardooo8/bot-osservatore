@@ -42,16 +42,33 @@ WATCHLIST = {
 TIMEFRAME = "15m"
 FILE_STORICO = "storico_giorno.json"
 FUSO_ITALIA = ZoneInfo("Europe/Rome")
+COOLDOWN_SECONDI = 7200  # 2 ore (7200 secondi) di pausa sullo stesso asset dopo un segnale
 
 def carica_storico():
     if os.path.exists(FILE_STORICO):
         with open(FILE_STORICO, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {"data": "", "buongiorno_inviato": False, "chiusura_inviata": False, "segnali": []}
+            dati = json.load(f)
+            if "ultimi_invii" not in dati:
+                dati["ultimi_invii"] = {}
+            return dati
+    return {
+        "data": "",
+        "buongiorno_inviato": False,
+        "chiusura_inviata": False,
+        "segnali": [],
+        "ultimi_invii": {}
+    }
 
 def salva_storico(dati):
     with open(FILE_STORICO, "w", encoding="utf-8") as f:
         json.dump(dati, f, indent=2, ensure_ascii=False)
+
+def in_cooldown(storico, nome_asset, ora_it):
+    ultimo_ts = storico.get("ultimi_invii", {}).get(nome_asset)
+    if not ultimo_ts:
+        return False
+    trascorso = ora_it.timestamp() - ultimo_ts
+    return trascorso < COOLDOWN_SECONDI
 
 def analizza_dati(ticker):
     try:
@@ -104,9 +121,8 @@ def analizza_dati(ticker):
         return None
 
 def chiedi_a_gemini(nome_asset, dati, tipo_setup):
-        base_url = "https://" + "generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
+    base_url = "https://" + "generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
     url = f"{base_url}?key={GEMINI_API_KEY}"
-
     
     prompt = f"""
     Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
@@ -151,7 +167,6 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
         print(f"   -> Errore API Gemini ({response.status_code}): {response.text}")
         return None
 
-
 def invia_telegram(messaggio):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
@@ -177,7 +192,8 @@ def esegui_scansione():
             "data": oggi_str,
             "buongiorno_inviato": False,
             "chiusura_inviata": False,
-            "segnali": []
+            "segnali": [],
+            "ultimi_invii": {}
         }
 
     riepilogo_principali = []
@@ -192,7 +208,11 @@ def esegui_scansione():
         if nome in asset_principali:
             riepilogo_principali.append(f"• {nome}: {dati['prezzo']} (RSI: {dati['rsi_attuale']})")
 
-        # 1. Setup Rimbalzo (Pullback) più flessibile (RSI < 50 per Long, > 50 per Short)
+        if in_cooldown(storico, nome, ora_it):
+            print(f"{nome}: In pausa anti-duplicati (segnale già inviato nelle ultime 2 ore).")
+            continue
+
+        # 1. Setup Rimbalzo (Pullback)
         pullback_long = dati['prezzo'] > dati['ema200'] and dati['rsi_attuale'] < 50 and dati['rsi_attuale'] > dati['rsi_precedente'] + 1.5
         pullback_short = dati['prezzo'] < dati['ema200'] and dati['rsi_attuale'] > 50 and dati['rsi_attuale'] < dati['rsi_precedente'] - 1.5
 
@@ -226,10 +246,11 @@ def esegui_scansione():
                 )
                 invia_telegram(msg)
                 storico["segnali"].append(f"{ora_str} — {segnale['azione']} {nome} ({segnale.get('confidenza', 'MEDIA')})")
+                storico["ultimi_invii"][nome] = ora_it.timestamp()
                 print(f"Segnale inviato su Telegram per {nome}!")
                 time.sleep(2)
             else:
-                print(f"{nome}: Scartato da Gemini (NO_TRADE).")
+                print(f"{nome}: Scartato da Gemini.")
         else:
             print(f"{nome}: Nessun setup (Prezzo: {dati['prezzo']} | RSI: {dati['rsi_attuale']})")
         
