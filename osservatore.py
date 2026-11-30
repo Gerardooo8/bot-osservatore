@@ -107,7 +107,7 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     
     prompt = f"""
-    Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa possibile opportunità su {nome_asset} (Segnale preliminare: {tipo_setup}):
+    Sei un analista tecnico operativo sul timeframe 15 minuti. Valuta questa opportunità su {nome_asset} (Setup rilevato: {tipo_setup}):
     - Prezzo attuale: {dati['prezzo']} (candela precedente: {dati['prezzo_prec']})
     - EMA 20: {dati['ema20']}
     - EMA 50: {dati['ema50']}
@@ -115,19 +115,20 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
     - RSI attuale: {dati['rsi_attuale']} (candela precedente: {dati['rsi_precedente']})
     - ATR (volatilità): {dati['atr']}
 
-    Istruzioni:
-    1. Se i dati mostrano una direzione chiara (rialzista o ribassista) tramite rimbalzo sul trend o rottura della EMA50/EMA20, conferma l'operazione (LONG o SHORT).
-    2. Scarta con NO_TRADE solo se il prezzo è completamente intrappolato in laterale senza direzione o contro ogni media mobile.
-    3. Calcola:
+    Regole operative:
+    1. Se il setup è un Pullback o un Breakout coerente con la direzione indicata, CONFERMA l'operazione (LONG o SHORT).
+    2. Usa confidenza "ALTA" se Prezzo, EMA20, EMA50 ed EMA200 sono tutti allineati nella stessa direzione; usa "MEDIA" se il prezzo è a favore di EMA200 ma sta ancora recuperando EMA20/EMA50.
+    3. Rispondi con NO_TRADE solo se il prezzo è completamente piatto (variazione minima rispetto ad ATR) oppure in forte divergenza contraria.
+    4. Calcola:
        - distanza_sl = round(1.5 * ATR, {dati['decimali']})
        - distanza_tp = round(2.5 * ATR, {dati['decimali']})
        - Per LONG: sl = Prezzo - distanza_sl, tp = Prezzo + distanza_tp
        - Per SHORT: sl = Prezzo + distanza_sl, tp = Prezzo - distanza_tp
     
-    Rispondi ESCLUSIVAMENTE con un JSON valido così strutturato:
-    {{"azione": "LONG o SHORT", "confidenza": "ALTA o MEDIA", "sl": numero, "tp": numero, "distanza_sl": numero, "distanza_tp": numero, "motivo": "spiegazione sintetica e chiara in italiano"}}
+    Se confermi, rispondi ESCLUSIVAMENTE con questo JSON valido (nessun testo fuori dal JSON):
+    {{"azione": "LONG o SHORT", "confidenza": "ALTA o MEDIA", "sl": numero, "tp": numero, "distanza_sl": numero, "distanza_tp": numero, "motivo": "spiegazione sintetica in italiano"}}
     
-    Oppure rispondi solo: NO_TRADE
+    Se scarti, rispondi solo: NO_TRADE: motivo breve
     """
 
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
@@ -136,13 +137,18 @@ def chiedi_a_gemini(nome_asset, dati, tipo_setup):
     if response.status_code == 200:
         testo = response.json()['candidates'][0]['content']['parts'][0]['text'].strip()
         if "NO_TRADE" in testo:
+            print(f"   -> Dettaglio Gemini: {testo}")
             return None
-        testo = testo.replace("```json", "").replace("```", "").strip()
+        testo_pulito = testo.replace("```json", "").replace("```", "").strip()
         try:
-            return json.loads(testo)
+            return json.loads(testo_pulito)
         except json.JSONDecodeError:
+            print(f"   -> Errore formato JSON da Gemini: {testo}")
             return None
-    return None
+    else:
+        print(f"   -> Errore API Gemini ({response.status_code}): {response.text}")
+        return None
+
 
 def invia_telegram(messaggio):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
