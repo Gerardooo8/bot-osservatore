@@ -207,6 +207,36 @@ def esegui_scansione():
             "ultimi_invii": {}
         }
 
+    # STOP NOTTURNO: prima delle 08:00 il bot resta in pausa
+    if ora_it.hour < 8:
+        print("Orario notturno (prima delle 08:00): bot in pausa.")
+        salva_storico(storico)
+        return
+
+    # STOP SERALE: dalle 22:00 in poi invia una sola volta la chiusura e si ferma
+    if ora_it.hour >= 22:
+        if not storico["chiusura_inviata"]:
+            totale = len(storico["segnali"])
+            righe_chiusura = [
+                "🌙 Giornata conclusa, mercati in chiusura.",
+                ""
+            ]
+            if totale == 0:
+                righe_chiusura.append("Nessun segnale inviato oggi: nessuno dei 18 mercati ha offerto setup direzionali.")
+            else:
+                righe_chiusura.append(f"Abbiamo individuato {totale} operazioni:")
+                for s in storico["segnali"]:
+                    righe_chiusura.append(f"• {s}")
+            righe_chiusura.append("")
+            righe_chiusura.append("Bot in pausa fino a domani mattina alle 08:00!")
+            invia_telegram(chr(10).join(righe_chiusura))
+            storico["chiusura_inviata"] = True
+            salva_storico(storico)
+            print("Messaggio di chiusura inviato! Bot messo in pausa notturna.")
+        else:
+            print("Bot in pausa notturna (dopo le 22:00): nessuna scansione eseguita.")
+        return
+
     riepilogo_principali = []
     asset_principali = ["Oro (XAU/USD)", "EUR/USD", "GBP/USD", "Nasdaq 100 (US100)", "S&P 500 (US500)"]
 
@@ -277,24 +307,6 @@ def esegui_scansione():
         invia_telegram(chr(10).join(righe_apertura))
         storico["buongiorno_inviato"] = True
         print("Messaggio di apertura inviato!")
-
-    if ora_it.hour >= 22 and not storico["chiusura_inviata"]:
-        totale = len(storico["segnali"])
-        righe_chiusura = [
-            "🌙 Giornata conclusa, mercati in chiusura.",
-            ""
-        ]
-        if totale == 0:
-            righe_chiusura.append("Nessun segnale inviato oggi: nessuno dei 18 mercati ha offerto setup direzionali.")
-        else:
-            righe_chiusura.append(f"Abbiamo individuato {totale} operazioni:")
-            for s in storico["segnali"]:
-                righe_chiusura.append(f"• {s}")
-        righe_chiusura.append("")
-        righe_chiusura.append("A domani mattina alle 08:00!")
-        invia_telegram(chr(10).join(righe_chiusura))
-        storico["chiusura_inviata"] = True
-        print("Messaggio di chiusura inviato!")
 
     salva_storico(storico)
 
