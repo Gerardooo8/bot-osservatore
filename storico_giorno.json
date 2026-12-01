@@ -1,7 +1,7 @@
 {
   "data": "2026-12-01",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "00:01 — LONG USD/JPY (ALTA)",
     "00:01 — LONG AUD/JPY (MEDIA)",
