@@ -7,13 +7,17 @@
     "08:01 — LONG Dow Jones (US30) (MEDIA)",
     "08:01 — SHORT EUR/USD (MEDIA)",
     "08:01 — LONG USD/CHF (MEDIA)",
-    "08:01 — SHORT NZD/USD (MEDIA)"
+    "08:01 — SHORT NZD/USD (MEDIA)",
+    "08:15 — SHORT Argento (XAG/USD) (MEDIA)",
+    "08:15 — LONG Nasdaq 100 (US100) (MEDIA)"
   ],
   "ultimi_invii": {
     "Oro (XAU/USD)": 1796194879.168319,
     "Dow Jones (US30)": 1796194879.168319,
     "EUR/USD": 1796194879.168319,
     "USD/CHF": 1796194879.168319,
-    "NZD/USD": 1796194879.168319
+    "NZD/USD": 1796194879.168319,
+    "Argento (XAG/USD)": 1796195748.374784,
+    "Nasdaq 100 (US100)": 1796195748.374784
   }
 }
