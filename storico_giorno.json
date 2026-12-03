@@ -2,6 +2,10 @@
   "data": "2026-12-03",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:31 — SHORT EUR/USD (MEDIA)"
+  ],
+  "ultimi_invii": {
+    "EUR/USD": 1796283067.212791
+  }
 }
