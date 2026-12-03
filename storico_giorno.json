@@ -1,7 +1,7 @@
 {
   "data": "2026-12-03",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:31 — SHORT EUR/USD (MEDIA)",
     "08:45 — LONG Nasdaq 100 (US100) (MEDIA)",
