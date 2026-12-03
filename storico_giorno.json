@@ -34,7 +34,8 @@
     "17:01 — SHORT Dow Jones (US30) (MEDIA)",
     "17:01 — LONG EUR/GBP (MEDIA)",
     "17:15 — SHORT EUR/USD (ALTA)",
-    "18:01 — LONG Argento (XAG/USD) (ALTA)"
+    "18:01 — LONG Argento (XAG/USD) (ALTA)",
+    "18:15 — LONG Oro (XAU/USD) (MEDIA)"
   ],
   "ultimi_invii": {
     "EUR/USD": 1796314553.413923,
@@ -50,6 +51,7 @@
     "EUR/GBP": 1796313684.326718,
     "USD/CAD": 1796312748.144805,
     "Argento (XAG/USD)": 1796317288.573003,
-    "Dow Jones (US30)": 1796313684.326718
+    "Dow Jones (US30)": 1796313684.326718,
+    "Oro (XAU/USD)": 1796318157.655634
   }
 }
