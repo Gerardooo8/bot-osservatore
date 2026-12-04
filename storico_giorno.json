@@ -2,6 +2,10 @@
   "data": "2026-12-04",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:15 — LONG USD/JPY (ALTA)"
+  ],
+  "ultimi_invii": {
+    "USD/JPY": 1796368550.620819
+  }
 }
