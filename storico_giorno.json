@@ -6,11 +6,13 @@
     "08:15 — LONG USD/JPY (ALTA)",
     "08:45 — SHORT EUR/JPY (MEDIA)",
     "09:45 — LONG Dow Jones (US30) (MEDIA)",
-    "11:01 — SHORT EUR/JPY (MEDIA)"
+    "11:01 — SHORT EUR/JPY (MEDIA)",
+    "11:15 — SHORT S&P 500 (US500) (MEDIA)"
   ],
   "ultimi_invii": {
     "USD/JPY": 1796368550.620819,
     "EUR/JPY": 1796378486.538287,
-    "Dow Jones (US30)": 1796373955.379657
+    "Dow Jones (US30)": 1796373955.379657,
+    "S&P 500 (US500)": 1796379348.360303
   }
 }
