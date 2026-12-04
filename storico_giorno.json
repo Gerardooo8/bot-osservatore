@@ -1,7 +1,7 @@
 {
   "data": "2026-12-04",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:15 — LONG USD/JPY (ALTA)",
     "08:45 — SHORT EUR/JPY (MEDIA)",
