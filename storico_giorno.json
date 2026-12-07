@@ -15,10 +15,11 @@
     "10:45 — LONG GBP/JPY (MEDIA)",
     "11:15 — SHORT Nasdaq 100 (US100) (MEDIA)",
     "11:15 — SHORT Dow Jones (US30) (ALTA)",
-    "11:45 — SHORT S&P 500 (US500) (MEDIA)"
+    "11:45 — SHORT S&P 500 (US500) (MEDIA)",
+    "12:31 — LONG Argento (XAG/USD) (MEDIA)"
   ],
   "ultimi_invii": {
-    "Argento (XAG/USD)": 1796626879.747055,
+    "Argento (XAG/USD)": 1796643071.399622,
     "AUD/USD": 1796626879.747055,
     "USD/CAD": 1796626879.747055,
     "EUR/GBP": 1796626879.747055,
