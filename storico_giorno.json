@@ -2,6 +2,14 @@
   "data": "2026-12-08",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:15 — LONG USD/CHF (MEDIA)",
+    "08:15 — SHORT GBP/JPY (MEDIA)",
+    "08:15 — SHORT AUD/JPY (MEDIA)"
+  ],
+  "ultimi_invii": {
+    "USD/CHF": 1796714146.727193,
+    "GBP/JPY": 1796714146.727193,
+    "AUD/JPY": 1796714146.727193
+  }
 }
