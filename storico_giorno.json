@@ -12,7 +12,8 @@
     "08:45 — LONG USD/CAD (MEDIA)",
     "09:01 — LONG Argento (XAG/USD) (ALTA)",
     "09:01 — LONG Dow Jones (US30) (MEDIA)",
-    "09:15 — SHORT Oro (XAU/USD) (MEDIA)"
+    "09:15 — SHORT Oro (XAU/USD) (MEDIA)",
+    "09:45 — LONG USD/CHF (MEDIA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1796799680.493848,
@@ -24,6 +25,7 @@
     "USD/CAD": 1796802354.263024,
     "Argento (XAG/USD)": 1796803285.887736,
     "Dow Jones (US30)": 1796803285.887736,
-    "Oro (XAU/USD)": 1796804150.532682
+    "Oro (XAU/USD)": 1796804150.532682,
+    "USD/CHF": 1796805950.840056
   }
 }
