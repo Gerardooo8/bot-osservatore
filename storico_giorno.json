@@ -9,7 +9,9 @@
     "08:31 — SHORT Nasdaq 100 (US100) (MEDIA)",
     "08:31 — SHORT S&P 500 (US500) (MEDIA)",
     "08:45 — LONG AUD/USD (MEDIA)",
-    "08:45 — LONG USD/CAD (MEDIA)"
+    "08:45 — LONG USD/CAD (MEDIA)",
+    "09:01 — LONG Argento (XAG/USD) (ALTA)",
+    "09:01 — LONG Dow Jones (US30) (MEDIA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1796799680.493848,
@@ -18,6 +20,8 @@
     "Nasdaq 100 (US100)": 1796801469.16061,
     "S&P 500 (US500)": 1796801469.16061,
     "AUD/USD": 1796802354.263024,
-    "USD/CAD": 1796802354.263024
+    "USD/CAD": 1796802354.263024,
+    "Argento (XAG/USD)": 1796803285.887736,
+    "Dow Jones (US30)": 1796803285.887736
   }
 }
