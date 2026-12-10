@@ -4,10 +4,16 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:01 — SHORT Argento (XAG/USD) (MEDIA)",
-    "08:01 — SHORT AUD/USD (MEDIA)"
+    "08:01 — SHORT AUD/USD (MEDIA)",
+    "08:15 — SHORT Oro (XAU/USD) (MEDIA)",
+    "08:15 — LONG EUR/USD (MEDIA)",
+    "08:15 — LONG GBP/USD (MEDIA)"
   ],
   "ultimi_invii": {
     "Argento (XAG/USD)": 1796886083.91912,
-    "AUD/USD": 1796886083.91912
+    "AUD/USD": 1796886083.91912,
+    "Oro (XAU/USD)": 1796886947.330101,
+    "EUR/USD": 1796886947.330101,
+    "GBP/USD": 1796886947.330101
   }
 }
