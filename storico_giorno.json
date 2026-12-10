@@ -11,7 +11,8 @@
     "08:45 — SHORT S&P 500 (US500) (ALTA)",
     "08:45 — SHORT Dow Jones (US30) (ALTA)",
     "08:45 — LONG USD/JPY (ALTA)",
-    "08:45 — LONG EUR/JPY (MEDIA)"
+    "08:45 — LONG EUR/JPY (MEDIA)",
+    "09:01 — LONG USD/CHF (MEDIA)"
   ],
   "ultimi_invii": {
     "Argento (XAG/USD)": 1796886083.91912,
@@ -22,6 +23,7 @@
     "S&P 500 (US500)": 1796888752.220489,
     "Dow Jones (US30)": 1796888752.220489,
     "USD/JPY": 1796888752.220489,
-    "EUR/JPY": 1796888752.220489
+    "EUR/JPY": 1796888752.220489,
+    "USD/CHF": 1796889683.924462
   }
 }
