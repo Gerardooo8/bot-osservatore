@@ -13,7 +13,8 @@
     "09:01 — LONG Oro (XAU/USD) (MEDIA)",
     "11:31 — LONG Dow Jones (US30) (MEDIA)",
     "11:31 — SHORT GBP/USD (MEDIA)",
-    "11:45 — SHORT AUD/JPY (MEDIA)"
+    "11:45 — SHORT AUD/JPY (MEDIA)",
+    "12:01 — SHORT AUD/USD (MEDIA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1796985078.397331,
@@ -24,6 +25,7 @@
     "EUR/USD": 1796975153.246388,
     "GBP/JPY": 1796975153.246388,
     "Oro (XAU/USD)": 1796976089.045718,
-    "Dow Jones (US30)": 1796985078.397331
+    "Dow Jones (US30)": 1796985078.397331,
+    "AUD/USD": 1796986888.964149
   }
 }
