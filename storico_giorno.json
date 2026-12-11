@@ -4,10 +4,16 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:01 — SHORT GBP/USD (MEDIA)",
-    "08:01 — LONG USD/CAD (MEDIA)"
+    "08:01 — LONG USD/CAD (MEDIA)",
+    "08:15 — SHORT Argento (XAG/USD) (MEDIA)",
+    "08:15 — SHORT EUR/JPY (MEDIA)",
+    "08:15 — SHORT AUD/JPY (ALTA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1796972487.539184,
-    "USD/CAD": 1796972487.539184
+    "USD/CAD": 1796972487.539184,
+    "Argento (XAG/USD)": 1796973356.206032,
+    "EUR/JPY": 1796973356.206032,
+    "AUD/JPY": 1796973356.206032
   }
 }
