@@ -18,7 +18,10 @@
     "12:45 — LONG Nasdaq 100 (US100) (MEDIA)",
     "13:01 — SHORT EUR/JPY (MEDIA)",
     "13:15 — SHORT Argento (XAG/USD) (ALTA)",
-    "13:31 — SHORT Oro (XAU/USD) (MEDIA)"
+    "13:31 — SHORT Oro (XAU/USD) (MEDIA)",
+    "14:45 — LONG Nasdaq 100 (US100) (MEDIA)",
+    "14:45 — LONG Dow Jones (US30) (MEDIA)",
+    "14:45 — LONG USD/JPY (ALTA)"
   ],
   "ultimi_invii": {
     "EUR/USD": 1797231692.5135,
@@ -31,8 +34,10 @@
     "NZD/USD": 1797232548.142057,
     "EUR/JPY": 1797249687.656222,
     "S&P 500 (US500)": 1797245158.221368,
-    "Nasdaq 100 (US100)": 1797248752.458095,
+    "Nasdaq 100 (US100)": 1797255954.731778,
     "Argento (XAG/USD)": 1797250554.970084,
-    "Oro (XAU/USD)": 1797251472.57798
+    "Oro (XAU/USD)": 1797251472.57798,
+    "Dow Jones (US30)": 1797255954.731778,
+    "USD/JPY": 1797255954.731778
   }
 }
