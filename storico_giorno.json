@@ -10,7 +10,8 @@
     "09:01 — LONG EUR/JPY (MEDIA)",
     "09:15 — SHORT Argento (XAG/USD) (MEDIA)",
     "09:15 — SHORT Dow Jones (US30) (MEDIA)",
-    "09:15 — SHORT NZD/USD (MEDIA)"
+    "09:15 — SHORT NZD/USD (MEDIA)",
+    "09:31 — LONG EUR/USD (MEDIA)"
   ],
   "ultimi_invii": {
     "S&P 500 (US500)": 1797318087.221342,
@@ -20,6 +21,7 @@
     "EUR/JPY": 1797321688.562578,
     "Argento (XAG/USD)": 1797322557.8941,
     "Dow Jones (US30)": 1797322557.8941,
-    "NZD/USD": 1797322557.8941
+    "NZD/USD": 1797322557.8941,
+    "EUR/USD": 1797323477.481537
   }
 }
