@@ -1,7 +1,7 @@
 {
   "data": "2026-12-15",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:01 — SHORT S&P 500 (US500) (MEDIA)",
     "08:01 — LONG EUR/GBP (ALTA)",
