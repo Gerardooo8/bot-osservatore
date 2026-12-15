@@ -4,10 +4,12 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:01 — SHORT S&P 500 (US500) (MEDIA)",
-    "08:01 — LONG EUR/GBP (ALTA)"
+    "08:01 — LONG EUR/GBP (ALTA)",
+    "08:31 — SHORT USD/CAD (MEDIA)"
   ],
   "ultimi_invii": {
     "S&P 500 (US500)": 1797318087.221342,
-    "EUR/GBP": 1797318087.221342
+    "EUR/GBP": 1797318087.221342,
+    "USD/CAD": 1797319869.055797
   }
 }
