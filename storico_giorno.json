@@ -3,9 +3,11 @@
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
   "segnali": [
-    "08:01 — LONG EUR/GBP (ALTA)"
+    "08:01 — LONG EUR/GBP (ALTA)",
+    "08:15 — SHORT S&P 500 (US500) (ALTA)"
   ],
   "ultimi_invii": {
-    "EUR/GBP": 1797404492.219263
+    "EUR/GBP": 1797404492.219263,
+    "S&P 500 (US500)": 1797405350.630535
   }
 }
