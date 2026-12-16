@@ -5,11 +5,13 @@
   "segnali": [
     "08:01 — LONG EUR/GBP (ALTA)",
     "08:15 — SHORT S&P 500 (US500) (ALTA)",
-    "08:31 — LONG Nasdaq 100 (US100) (MEDIA)"
+    "08:31 — LONG Nasdaq 100 (US100) (MEDIA)",
+    "09:15 — LONG Dow Jones (US30) (MEDIA)"
   ],
   "ultimi_invii": {
     "EUR/GBP": 1797404492.219263,
     "S&P 500 (US500)": 1797405350.630535,
-    "Nasdaq 100 (US100)": 1797406275.02178
+    "Nasdaq 100 (US100)": 1797406275.02178,
+    "Dow Jones (US30)": 1797408957.188002
   }
 }
