@@ -10,7 +10,9 @@
     "12:45 — LONG USD/JPY (MEDIA)",
     "12:45 — LONG USD/CHF (MEDIA)",
     "12:45 — LONG EUR/GBP (MEDIA)",
-    "13:01 — SHORT S&P 500 (US500) (ALTA)"
+    "13:01 — SHORT S&P 500 (US500) (ALTA)",
+    "13:31 — SHORT Argento (XAG/USD) (ALTA)",
+    "13:31 — LONG USD/CAD (MEDIA)"
   ],
   "ultimi_invii": {
     "EUR/GBP": 1797421553.61865,
@@ -18,6 +20,8 @@
     "Nasdaq 100 (US100)": 1797406275.02178,
     "Dow Jones (US30)": 1797408957.188002,
     "USD/JPY": 1797421553.61865,
-    "USD/CHF": 1797421553.61865
+    "USD/CHF": 1797421553.61865,
+    "Argento (XAG/USD)": 1797424288.64125,
+    "USD/CAD": 1797424288.64125
   }
 }
