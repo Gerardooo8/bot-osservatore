@@ -4,10 +4,12 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:31 — SHORT Dow Jones (US30) (MEDIA)",
-    "08:31 — LONG USD/JPY (ALTA)"
+    "08:31 — LONG USD/JPY (ALTA)",
+    "08:45 — SHORT EUR/GBP (MEDIA)"
   ],
   "ultimi_invii": {
     "Dow Jones (US30)": 1797492674.74679,
-    "USD/JPY": 1797492674.74679
+    "USD/JPY": 1797492674.74679,
+    "EUR/GBP": 1797493552.194963
   }
 }
