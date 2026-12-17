@@ -2,6 +2,12 @@
   "data": "2026-12-17",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:31 — SHORT Dow Jones (US30) (MEDIA)",
+    "08:31 — LONG USD/JPY (ALTA)"
+  ],
+  "ultimi_invii": {
+    "Dow Jones (US30)": 1797492674.74679,
+    "USD/JPY": 1797492674.74679
+  }
 }
