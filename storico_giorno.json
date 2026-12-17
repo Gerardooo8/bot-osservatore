@@ -1,7 +1,7 @@
 {
   "data": "2026-12-17",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:31 — SHORT Dow Jones (US30) (MEDIA)",
     "08:31 — LONG USD/JPY (ALTA)",
