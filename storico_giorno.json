@@ -1,7 +1,7 @@
 {
   "data": "2026-12-21",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:01 — SHORT GBP/USD (ALTA)",
     "08:01 — LONG EUR/GBP (MEDIA)",
