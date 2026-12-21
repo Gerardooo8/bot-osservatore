@@ -24,7 +24,8 @@
     "13:31 — LONG Nasdaq 100 (US100) (MEDIA)",
     "17:15 — LONG Nasdaq 100 (US100) (MEDIA)",
     "17:31 — SHORT GBP/JPY (MEDIA)",
-    "17:46 — LONG NZD/USD (MEDIA)"
+    "17:46 — LONG NZD/USD (MEDIA)",
+    "18:01 — SHORT Dow Jones (US30) (ALTA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1797853560.591238,
@@ -40,6 +41,7 @@
     "USD/CHF": 1797849075.472329,
     "GBP/JPY": 1797870683.523313,
     "Argento (XAG/USD)": 1797856294.170249,
-    "Nasdaq 100 (US100)": 1797869759.16501
+    "Nasdaq 100 (US100)": 1797869759.16501,
+    "Dow Jones (US30)": 1797872489.862553
   }
 }
