@@ -31,7 +31,9 @@
     "19:31 — SHORT USD/CHF (ALTA)",
     "20:31 — LONG NZD/USD (ALTA)",
     "20:31 — LONG EUR/GBP (ALTA)",
-    "20:31 — LONG AUD/JPY (ALTA)"
+    "20:31 — LONG AUD/JPY (ALTA)",
+    "20:45 — LONG S&P 500 (US500) (MEDIA)",
+    "20:45 — LONG Dow Jones (US30) (ALTA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1797853560.591238,
@@ -48,7 +50,7 @@
     "GBP/JPY": 1797870683.523313,
     "Argento (XAG/USD)": 1797856294.170249,
     "Nasdaq 100 (US100)": 1797869759.16501,
-    "Dow Jones (US30)": 1797872489.862553,
-    "S&P 500 (US500)": 1797874279.298963
+    "Dow Jones (US30)": 1797882353.984322,
+    "S&P 500 (US500)": 1797882353.984322
   }
 }
