@@ -21,7 +21,8 @@
     "12:46 — SHORT GBP/USD (MEDIA)",
     "12:46 — SHORT GBP/JPY (ALTA)",
     "13:31 — SHORT Argento (XAG/USD) (ALTA)",
-    "13:31 — LONG Nasdaq 100 (US100) (MEDIA)"
+    "13:31 — LONG Nasdaq 100 (US100) (MEDIA)",
+    "17:15 — LONG Nasdaq 100 (US100) (MEDIA)"
   ],
   "ultimi_invii": {
     "GBP/USD": 1797853560.591238,
@@ -37,6 +38,6 @@
     "USD/CHF": 1797849075.472329,
     "GBP/JPY": 1797853560.591238,
     "Argento (XAG/USD)": 1797856294.170249,
-    "Nasdaq 100 (US100)": 1797856294.170249
+    "Nasdaq 100 (US100)": 1797869759.16501
   }
 }
