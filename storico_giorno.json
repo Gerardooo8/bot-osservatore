@@ -31,11 +31,12 @@
     "18:01 — LONG NZD/USD (ALTA)",
     "18:16 — SHORT AUD/USD (MEDIA)",
     "18:16 — LONG AUD/JPY (MEDIA)",
-    "18:45 — SHORT EUR/GBP (MEDIA)"
+    "18:45 — SHORT EUR/GBP (MEDIA)",
+    "19:16 — LONG Dow Jones (US30) (MEDIA)"
   ],
   "ultimi_invii": {
     "Nasdaq 100 (US100)": 1797922894.869833,
-    "Dow Jones (US30)": 1797956165.505657,
+    "Dow Jones (US30)": 1797963366.638364,
     "NZD/USD": 1797958906.416421,
     "S&P 500 (US500)": 1797956165.505657,
     "AUD/USD": 1797959765.23191,
