@@ -1,7 +1,7 @@
 {
   "data": "2026-12-22",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:01 — LONG Nasdaq 100 (US100) (MEDIA)",
     "08:15 — SHORT Dow Jones (US30) (MEDIA)",
