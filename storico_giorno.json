@@ -30,10 +30,11 @@
     "15:16 — LONG EUR/GBP (MEDIA)",
     "15:16 — LONG AUD/JPY (MEDIA)",
     "16:31 — SHORT S&P 500 (US500) (MEDIA)",
-    "17:01 — SHORT EUR/JPY (ALTA)"
+    "17:01 — SHORT EUR/JPY (ALTA)",
+    "17:16 — LONG Dow Jones (US30) (MEDIA)"
   ],
   "ultimi_invii": {
-    "Dow Jones (US30)": 1798034491.935881,
+    "Dow Jones (US30)": 1798042564.201153,
     "USD/CAD": 1798017363.443969,
     "S&P 500 (US500)": 1798039898.022536,
     "Oro (XAU/USD)": 1798033565.037872,
