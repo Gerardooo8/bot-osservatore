@@ -4,10 +4,12 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:01 — LONG Dow Jones (US30) (MEDIA)",
-    "08:01 — SHORT USD/CAD (MEDIA)"
+    "08:01 — SHORT USD/CAD (MEDIA)",
+    "08:16 — LONG S&P 500 (US500) (MEDIA)"
   ],
   "ultimi_invii": {
     "Dow Jones (US30)": 1798009300.885666,
-    "USD/CAD": 1798009300.885666
+    "USD/CAD": 1798009300.885666,
+    "S&P 500 (US500)": 1798010167.37338
   }
 }
