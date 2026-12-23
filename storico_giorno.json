@@ -9,7 +9,9 @@
     "08:31 — LONG Oro (XAU/USD) (MEDIA)",
     "08:31 — LONG EUR/JPY (MEDIA)",
     "08:31 — LONG GBP/JPY (MEDIA)",
-    "08:46 — LONG Argento (XAG/USD) (MEDIA)"
+    "08:46 — LONG Argento (XAG/USD) (MEDIA)",
+    "09:16 — SHORT Nasdaq 100 (US100) (MEDIA)",
+    "09:16 — SHORT EUR/GBP (MEDIA)"
   ],
   "ultimi_invii": {
     "Dow Jones (US30)": 1798009300.885666,
@@ -18,6 +20,8 @@
     "Oro (XAU/USD)": 1798011084.645615,
     "EUR/JPY": 1798011084.645615,
     "GBP/JPY": 1798011084.645615,
-    "Argento (XAG/USD)": 1798011976.916393
+    "Argento (XAG/USD)": 1798011976.916393,
+    "Nasdaq 100 (US100)": 1798013782.828707,
+    "EUR/GBP": 1798013782.828707
   }
 }
