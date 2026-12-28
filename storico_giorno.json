@@ -10,7 +10,8 @@
     "08:46 — LONG Dow Jones (US30) (MEDIA)",
     "08:46 — SHORT EUR/USD (ALTA)",
     "09:01 — SHORT Oro (XAU/USD) (ALTA)",
-    "10:01 — LONG S&P 500 (US500) (MEDIA)"
+    "10:01 — LONG S&P 500 (US500) (MEDIA)",
+    "10:31 — LONG USD/CHF (ALTA)"
   ],
   "ultimi_invii": {
     "S&P 500 (US500)": 1798448501.823102,
@@ -19,6 +20,7 @@
     "USD/CAD": 1798442166.739435,
     "Dow Jones (US30)": 1798443962.845399,
     "EUR/USD": 1798443962.845399,
-    "Oro (XAU/USD)": 1798444891.130674
+    "Oro (XAU/USD)": 1798444891.130674,
+    "USD/CHF": 1798450283.366588
   }
 }
