@@ -47,11 +47,12 @@
     "20:16 — SHORT USD/CAD (MEDIA)",
     "20:16 — SHORT EUR/GBP (ALTA)",
     "20:16 — LONG GBP/JPY (MEDIA)",
-    "20:46 — LONG Argento (XAG/USD) (ALTA)"
+    "20:46 — LONG Argento (XAG/USD) (ALTA)",
+    "21:01 — SHORT NZD/USD (MEDIA)"
   ],
   "ultimi_invii": {
     "S&P 500 (US500)": 1798470100.036246,
-    "NZD/USD": 1798467366.979529,
+    "NZD/USD": 1798488090.695218,
     "Argento (XAG/USD)": 1798487170.621858,
     "USD/CAD": 1798485366.20252,
     "Dow Jones (US30)": 1798470100.036246,
