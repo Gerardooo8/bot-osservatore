@@ -9,10 +9,11 @@
     "08:16 — LONG USD/CAD (MEDIA)",
     "08:46 — LONG Dow Jones (US30) (MEDIA)",
     "08:46 — SHORT EUR/USD (ALTA)",
-    "09:01 — SHORT Oro (XAU/USD) (ALTA)"
+    "09:01 — SHORT Oro (XAU/USD) (ALTA)",
+    "10:01 — LONG S&P 500 (US500) (MEDIA)"
   ],
   "ultimi_invii": {
-    "S&P 500 (US500)": 1798441290.294771,
+    "S&P 500 (US500)": 1798448501.823102,
     "NZD/USD": 1798441290.294771,
     "Argento (XAG/USD)": 1798442166.739435,
     "USD/CAD": 1798442166.739435,
