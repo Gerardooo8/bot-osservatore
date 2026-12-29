@@ -7,13 +7,15 @@
     "08:01 — SHORT USD/CAD (MEDIA)",
     "08:01 — LONG EUR/JPY (MEDIA)",
     "08:01 — LONG GBP/JPY (MEDIA)",
-    "08:31 — SHORT Dow Jones (US30) (MEDIA)"
+    "08:31 — SHORT Dow Jones (US30) (MEDIA)",
+    "08:46 — SHORT EUR/GBP (ALTA)"
   ],
   "ultimi_invii": {
     "USD/JPY": 1798527698.597276,
     "USD/CAD": 1798527698.597276,
     "EUR/JPY": 1798527698.597276,
     "GBP/JPY": 1798527698.597276,
-    "Dow Jones (US30)": 1798529497.535978
+    "Dow Jones (US30)": 1798529497.535978,
+    "EUR/GBP": 1798530369.066691
   }
 }
