@@ -12,7 +12,8 @@
     "08:31 — SHORT EUR/USD (ALTA)",
     "09:01 — LONG Dow Jones (US30) (MEDIA)",
     "09:31 — SHORT USD/JPY (ALTA)",
-    "11:01 — LONG Dow Jones (US30) (MEDIA)"
+    "11:01 — LONG Dow Jones (US30) (MEDIA)",
+    "12:01 — SHORT USD/JPY (ALTA)"
   ],
   "ultimi_invii": {
     "Oro (XAU/USD)": 1798614100.193955,
@@ -23,6 +24,6 @@
     "S&P 500 (US500)": 1798614964.564621,
     "EUR/USD": 1798615882.10855,
     "Dow Jones (US30)": 1798624897.464541,
-    "USD/JPY": 1798619496.048717
+    "USD/JPY": 1798628498.228366
   }
 }
