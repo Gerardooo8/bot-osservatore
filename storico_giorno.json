@@ -4,10 +4,12 @@
   "chiusura_inviata": false,
   "segnali": [
     "08:31 — SHORT GBP/JPY (MEDIA)",
-    "08:46 — LONG AUD/JPY (ALTA)"
+    "08:46 — LONG AUD/JPY (ALTA)",
+    "10:01 — LONG EUR/JPY (MEDIA)"
   ],
   "ultimi_invii": {
     "GBP/JPY": 1798702286.604254,
-    "AUD/JPY": 1798703162.104413
+    "AUD/JPY": 1798703162.104413,
+    "EUR/JPY": 1798707687.004599
   }
 }
