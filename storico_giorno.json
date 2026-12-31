@@ -2,6 +2,10 @@
   "data": "2026-12-31",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:31 — SHORT GBP/JPY (MEDIA)"
+  ],
+  "ultimi_invii": {
+    "GBP/JPY": 1798702286.604254
+  }
 }
