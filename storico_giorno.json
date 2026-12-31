@@ -1,7 +1,7 @@
 {
   "data": "2026-12-31",
   "buongiorno_inviato": true,
-  "chiusura_inviata": false,
+  "chiusura_inviata": true,
   "segnali": [
     "08:31 — SHORT GBP/JPY (MEDIA)",
     "08:46 — LONG AUD/JPY (ALTA)",
