@@ -1,39 +1,7 @@
 {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "buongiorno_inviato": true,
-  "chiusura_inviata": true,
-  "segnali": [
-    "08:31 — SHORT GBP/JPY (MEDIA)",
-    "08:46 — LONG AUD/JPY (ALTA)",
-    "10:01 — LONG EUR/JPY (MEDIA)",
-    "10:16 — SHORT EUR/USD (MEDIA)",
-    "10:16 — SHORT GBP/USD (MEDIA)",
-    "11:16 — SHORT AUD/USD (ALTA)",
-    "11:31 — SHORT AUD/JPY (ALTA)",
-    "12:31 — LONG NZD/USD (MEDIA)",
-    "12:46 — SHORT EUR/USD (ALTA)",
-    "12:46 — SHORT GBP/USD (MEDIA)",
-    "12:46 — LONG USD/JPY (MEDIA)",
-    "12:46 — LONG USD/CHF (MEDIA)",
-    "12:46 — LONG USD/CAD (MEDIA)",
-    "12:46 — SHORT EUR/JPY (MEDIA)",
-    "12:46 — SHORT GBP/JPY (MEDIA)",
-    "15:15 — SHORT AUD/USD (MEDIA)",
-    "15:31 — LONG USD/CHF (ALTA)",
-    "17:01 — SHORT NZD/USD (ALTA)",
-    "18:01 — SHORT GBP/JPY (MEDIA)",
-    "19:31 — LONG AUD/JPY (MEDIA)"
-  ],
-  "ultimi_invii": {
-    "GBP/JPY": 1798736507.367468,
-    "AUD/JPY": 1798741871.547191,
-    "EUR/JPY": 1798717565.633258,
-    "EUR/USD": 1798717565.633258,
-    "GBP/USD": 1798717565.633258,
-    "AUD/USD": 1798726556.838441,
-    "NZD/USD": 1798732885.217263,
-    "USD/JPY": 1798717565.633258,
-    "USD/CHF": 1798727481.821548,
-    "USD/CAD": 1798717565.633258
-  }
+  "chiusura_inviata": false,
+  "segnali": [],
+  "ultimi_invii": {}
 }
