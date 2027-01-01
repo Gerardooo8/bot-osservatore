@@ -2,6 +2,10 @@
   "data": "2027-01-01",
   "buongiorno_inviato": true,
   "chiusura_inviata": false,
-  "segnali": [],
-  "ultimi_invii": {}
+  "segnali": [
+    "08:16 — SHORT GBP/JPY (ALTA)"
+  ],
+  "ultimi_invii": {
+    "GBP/JPY": 1798787774.781813
+  }
 }
